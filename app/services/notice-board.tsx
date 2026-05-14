@@ -14,7 +14,7 @@ import { Card } from '../../components/Card';
 import { Badge } from '../../components/Badge';
 import { LoadingSpinner } from '../../components/LoadingSpinner';
 import { ErrorMessage } from '../../components/ErrorMessage';
-import { Colors } from '../../constants/colors';
+import { Colors, withOpacity } from '../../constants/colors';
 import { FontSize, FontWeight } from '../../constants/typography';
 import { Spacing } from '../../constants/spacing';
 
@@ -173,7 +173,7 @@ const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: Colors.background },
   header: { padding: Spacing.lg, backgroundColor: Colors.primary },
   headerTitle: { fontSize: FontSize.xxl, fontWeight: FontWeight.bold, color: Colors.white, marginBottom: Spacing.xs },
-  headerSubtitle: { fontSize: FontSize.md, color: Colors.white + 'CC' },
+  headerSubtitle: { fontSize: FontSize.md, color: withOpacity(Colors.white, 0.8) },
   categoryRow: {
     flexDirection: 'row',
     paddingHorizontal: Spacing.md,
@@ -193,7 +193,7 @@ const styles = StyleSheet.create({
   chipText: { fontSize: FontSize.sm, color: Colors.textSecondary, fontWeight: FontWeight.medium },
   chipTextActive: { color: Colors.white },
   listContent: { padding: Spacing.md },
-  officeCard: { marginBottom: Spacing.lg, backgroundColor: Colors.primary + '08' },
+  officeCard: { marginBottom: Spacing.lg, backgroundColor: withOpacity(Colors.primary, 0.03) },
   officeTitle: { fontSize: FontSize.lg, fontWeight: FontWeight.bold, color: Colors.primary, marginBottom: Spacing.sm },
   officeHours: { fontSize: FontSize.sm, color: Colors.textSecondary, marginBottom: Spacing.xs },
   officeAddress: { fontSize: FontSize.sm, color: Colors.textSecondary, marginBottom: Spacing.md },

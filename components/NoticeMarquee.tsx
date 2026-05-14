@@ -1,7 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import { View, Text, StyleSheet, Animated, useWindowDimensions } from 'react-native';
 import { Notice } from '../lib/types';
-import { Colors } from '../constants/colors';
+import { Colors, withOpacity } from '../constants/colors';
 import { FontSize, FontWeight } from '../constants/typography';
 import { Spacing } from '../constants/spacing';
 
@@ -78,7 +78,7 @@ const styles = StyleSheet.create({
   container: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: Colors.primaryLight + '20',
+    backgroundColor: withOpacity(Colors.primaryLight, 0.12),
     borderRadius: 8,
     overflow: 'hidden',
     paddingVertical: Spacing.sm,

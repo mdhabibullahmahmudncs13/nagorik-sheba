@@ -13,26 +13,30 @@ interface ServiceGridProps {
 export function ServiceGrid({ services, onServicePress }: ServiceGridProps) {
   return (
     <View style={styles.grid}>
-      {services.map((service) => (
+      {services.map((service, index) => (
         <TouchableOpacity
           key={service.id}
           style={styles.serviceItem}
           onPress={() => onServicePress(service.id)}
+          activeOpacity={0.88}
           accessible={true}
           accessibilityRole="button"
           accessibilityLabel={service.title}
         >
-          <View style={styles.iconContainer}>
+          <View style={[styles.iconContainer, { backgroundColor: ACCENT_TINTS[index % ACCENT_TINTS.length] }]}>
             <Text style={styles.icon}>{service.icon}</Text>
           </View>
           <Text style={styles.label} numberOfLines={2}>
             {service.title}
           </Text>
+          <Text style={styles.actionText}>Open</Text>
         </TouchableOpacity>
       ))}
     </View>
   );
 }
+
+const ACCENT_TINTS = ['#EAF7F2', '#FDF1F3', '#EEF5FF', '#FFF4E8', '#F4F7EC', '#F2EEF9'];
 
 const styles = StyleSheet.create({
   grid: {
@@ -42,32 +46,45 @@ const styles = StyleSheet.create({
   },
   serviceItem: {
     width: '31%',
-    aspectRatio: 1,
+    minHeight: 132,
     marginBottom: Spacing.md,
     alignItems: 'center',
     justifyContent: 'center',
     backgroundColor: Colors.card,
-    borderRadius: BorderRadius.lg,
+    borderRadius: BorderRadius.xl,
     borderWidth: 1,
     borderColor: Colors.border,
-    padding: Spacing.sm,
+    paddingVertical: Spacing.md,
+    paddingHorizontal: Spacing.sm,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 6 },
+    shadowOpacity: 0.05,
+    shadowRadius: 10,
+    elevation: 2,
   },
   iconContainer: {
     width: 48,
     height: 48,
     borderRadius: BorderRadius.full,
-    backgroundColor: Colors.primaryLight,
     alignItems: 'center',
     justifyContent: 'center',
-    marginBottom: Spacing.xs,
+    marginBottom: Spacing.sm,
   },
   icon: {
     fontSize: 24,
   },
   label: {
     fontSize: FontSize.xs,
-    fontWeight: FontWeight.medium,
+    fontWeight: FontWeight.semibold,
     color: Colors.text,
     textAlign: 'center',
+    lineHeight: 15,
+  },
+  actionText: {
+    marginTop: 4,
+    fontSize: 10,
+    fontWeight: FontWeight.bold,
+    letterSpacing: 0.6,
+    color: Colors.primary,
   },
 });

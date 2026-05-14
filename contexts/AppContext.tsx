@@ -2,6 +2,8 @@ import React, { createContext, useContext, useReducer, useCallback, ReactNode } 
 import { getPublishedNotices, getLatestNotice } from '../lib/database';
 import { getCachedData, setCachedData, CACHE_KEYS } from '../lib/cache';
 import { Notice } from '../lib/types';
+import { applyWebTheme, ThemeMode } from '../constants/colors';
+import { getItem, setItem } from '../lib/secureStorage';
 
 // ============================================================================
 // State & Actions
@@ -12,13 +14,15 @@ interface AppState {
   latestNotice: Notice | null;
   isOffline: boolean;
   isLoadingNotices: boolean;
+  themeMode: ThemeMode;
 }
 
 type AppAction =
   | { type: 'SET_NOTICES'; payload: Notice[] }
   | { type: 'SET_LATEST_NOTICE'; payload: Notice | null }
   | { type: 'SET_OFFLINE'; payload: boolean }
-  | { type: 'SET_LOADING_NOTICES'; payload: boolean };
+  | { type: 'SET_LOADING_NOTICES'; payload: boolean }
+  | { type: 'SET_THEME_MODE'; payload: ThemeMode };
 
 function appReducer(state: AppState, action: AppAction): AppState {
   switch (action.type) {
@@ -30,6 +34,8 @@ function appReducer(state: AppState, action: AppAction): AppState {
       return { ...state, isOffline: action.payload };
     case 'SET_LOADING_NOTICES':
       return { ...state, isLoadingNotices: action.payload };
+    case 'SET_THEME_MODE':
+      return { ...state, themeMode: action.payload };
     default:
       return state;
   }
@@ -40,6 +46,7 @@ const initialState: AppState = {
   latestNotice: null,
   isOffline: false,
   isLoadingNotices: false,
+  themeMode: 'light',
 };
 
 // ============================================================================
@@ -50,6 +57,8 @@ interface AppContextValue extends AppState {
   fetchNotices: () => Promise<void>;
   fetchLatestNotice: () => Promise<void>;
   setOffline: (offline: boolean) => void;
+  setThemeMode: (mode: ThemeMode) => Promise<void>;
+  toggleTheme: () => Promise<void>;
 }
 
 const AppContext = createContext<AppContextValue | null>(null);
@@ -60,6 +69,28 @@ const AppContext = createContext<AppContextValue | null>(null);
 
 export function AppProvider({ children }: { children: ReactNode }) {
   const [state, dispatch] = useReducer(appReducer, initialState);
+
+  const setThemeMode = useCallback(async (mode: ThemeMode) => {
+    dispatch({ type: 'SET_THEME_MODE', payload: mode });
+    await setItem('theme_mode', mode);
+    applyWebTheme(mode);
+  }, []);
+
+  const toggleTheme = useCallback(async () => {
+    const nextMode = state.themeMode === 'light' ? 'dark' : 'light';
+    await setThemeMode(nextMode);
+  }, [setThemeMode, state.themeMode]);
+
+  React.useEffect(() => {
+    async function restoreTheme() {
+      const storedMode = await getItem('theme_mode');
+      const mode = storedMode === 'dark' ? 'dark' : 'light';
+      dispatch({ type: 'SET_THEME_MODE', payload: mode });
+      applyWebTheme(mode);
+    }
+
+    restoreTheme();
+  }, []);
 
   const fetchNotices = useCallback(async () => {
     dispatch({ type: 'SET_LOADING_NOTICES', payload: true });
@@ -105,7 +136,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
   }, []);
 
   return (
-    <AppContext.Provider value={{ ...state, fetchNotices, fetchLatestNotice, setOffline }}>
+    <AppContext.Provider value={{ ...state, fetchNotices, fetchLatestNotice, setOffline, setThemeMode, toggleTheme }}>
       {children}
     </AppContext.Provider>
   );

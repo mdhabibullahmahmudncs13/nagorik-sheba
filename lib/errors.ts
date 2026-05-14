@@ -17,10 +17,10 @@ export class AppError extends Error {
 }
 
 // ============================================================================
-// Appwrite Error Codes
+// Backend Error Codes
 // ============================================================================
 
-const APPWRITE_ERROR_MESSAGES: Record<string, string> = {
+const BACKEND_ERROR_MESSAGES: Record<string, string> = {
   '401': 'You are not authorized. Please log in again.',
   '403': 'You do not have permission to perform this action.',
   '404': 'The requested resource was not found.',
@@ -46,13 +46,13 @@ export function handleApiError(error: any): AppError {
     return error;
   }
 
-  // Appwrite errors have a `type` or `code` field
+  // Backend errors may expose a `type` or `code` field
   const type = error?.type || '';
   const code = String(error?.code || error?.status || '');
 
   const message =
-    APPWRITE_ERROR_MESSAGES[type] ||
-    APPWRITE_ERROR_MESSAGES[code] ||
+    BACKEND_ERROR_MESSAGES[type] ||
+    BACKEND_ERROR_MESSAGES[code] ||
     error?.message ||
     'An unexpected error occurred';
 
@@ -89,7 +89,7 @@ export function getErrorMessage(error: unknown): string {
 
 /**
  * Retry an async operation with exponential backoff.
- * Automatically handles Appwrite rate limit (429) errors.
+ * Automatically handles backend rate limit (429) errors.
  */
 export async function withRetry<T>(
   fn: () => Promise<T>,

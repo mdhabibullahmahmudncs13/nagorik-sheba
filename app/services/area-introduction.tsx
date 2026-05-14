@@ -18,7 +18,7 @@ import { uploadPhoto } from '../../lib/storage';
 import { LazyImage } from '../../components/LazyImage';
 import { Button } from '../../components/Button';
 import { LoadingSpinner } from '../../components/LoadingSpinner';
-import { Colors } from '../../constants/colors';
+import { Colors, withOpacity } from '../../constants/colors';
 import { FontSize, FontWeight } from '../../constants/typography';
 import { Spacing } from '../../constants/spacing';
 
@@ -39,7 +39,7 @@ const UNION_MARKERS = [
   { id: '4', title: 'Market', description: 'Weekly bazaar', latitude: 23.8080, longitude: 90.4160 },
 ];
 
-// Sample photos (in production these come from Appwrite storage)
+// Sample photos for local mode
 const SAMPLE_PHOTOS = [
   { id: '1', uri: 'https://picsum.photos/seed/union1/400/300', caption: 'Union Office' },
   { id: '2', uri: 'https://picsum.photos/seed/union2/400/300', caption: 'Community Center' },
@@ -83,7 +83,7 @@ export default function AreaIntroductionScreen() {
     try {
       setIsUploading(true);
       const asset = result.assets[0];
-      // In production: upload to Appwrite storage and save URL
+      // In local mode: keep the selected file URI on the device
       // const fileId = await uploadPhoto({ uri: asset.uri, name: `photo_${Date.now()}.jpg`, type: 'image/jpeg' });
       const newPhoto = {
         id: String(Date.now()),
@@ -209,7 +209,7 @@ export default function AreaIntroductionScreen() {
             title="Upload Video"
             variant="primary"
             size="small"
-            onPress={() => Alert.alert('Info', 'Video upload requires Appwrite storage configuration')}
+            onPress={() => Alert.alert('Info', 'Video upload support can be added using local media persistence')}
           />
         </View>
       )}
@@ -272,7 +272,7 @@ const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: Colors.background },
   header: { padding: Spacing.lg, backgroundColor: Colors.primary },
   headerTitle: { fontSize: FontSize.xxl, fontWeight: FontWeight.bold, color: Colors.white, marginBottom: Spacing.xs },
-  headerSubtitle: { fontSize: FontSize.md, color: Colors.white + 'CC' },
+  headerSubtitle: { fontSize: FontSize.md, color: withOpacity(Colors.white, 0.8) },
   tabBar: {
     flexDirection: 'row',
     backgroundColor: Colors.white,

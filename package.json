@@ -32,7 +32,6 @@
     "react-dom": "19.1.0",
     "react-hook-form": "^7.74.0",
     "react-native": "0.81.5",
-    "react-native-appwrite": "^0.28.0",
     "react-native-maps": "^1.20.1",
     "react-native-paper": "^5.15.1",
     "react-native-web": "^0.21.0",
@@ -86,7 +85,6 @@
       ]
     },
     "moduleNameMapper": {
-      "^react-native-appwrite$": "<rootDir>/__jest_mocks__/react-native-appwrite.ts",
       "^expo-secure-store$": "<rootDir>/__jest_mocks__/expo-secure-store.ts",
       "^expo-image-manipulator$": "<rootDir>/__jest_mocks__/expo-image-manipulator.ts",
       "^@react-native-async-storage/async-storage$": "<rootDir>/__jest_mocks__/async-storage.ts",

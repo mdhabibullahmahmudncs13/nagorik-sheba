@@ -16,7 +16,9 @@ export function Logo({ size = 'medium', variant = 'full' }: LogoProps) {
     <View style={styles.container}>
       {/* Icon - Bangladesh flag inspired circle */}
       <View style={[styles.iconContainer, { width: iconSize, height: iconSize }]}>
-        <View style={[styles.iconCircle, { width: iconSize, height: iconSize }]} />
+        <View style={[styles.iconCircle, { width: iconSize, height: iconSize }]}> 
+          <View style={styles.innerDot} />
+        </View>
       </View>
 
       {/* Text */}
@@ -39,6 +41,11 @@ const styles = StyleSheet.create({
   iconContainer: {
     justifyContent: 'center',
     alignItems: 'center',
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 6 },
+    shadowOpacity: 0.12,
+    shadowRadius: 10,
+    elevation: 4,
   },
   iconCircle: {
     backgroundColor: Colors.bangladeshGreen,
@@ -47,6 +54,14 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     borderWidth: 3,
     borderColor: Colors.bangladeshRed,
+    overflow: 'hidden',
+  },
+  innerDot: {
+    position: 'absolute',
+    width: '42%',
+    height: '42%',
+    borderRadius: 9999,
+    backgroundColor: Colors.bangladeshRed,
   },
   textContainer: {
     marginLeft: 12,
@@ -58,6 +73,7 @@ const styles = StyleSheet.create({
   subtitle: {
     fontWeight: FontWeight.regular,
     color: Colors.textSecondary,
-    marginTop: 2,
+    marginTop: 0,
+    letterSpacing: 0.2,
   },
 });

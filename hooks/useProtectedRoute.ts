@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { useRouter } from 'expo-router';
+import { usePathname, useRouter } from 'expo-router';
 import { useAuth } from '../contexts/AuthContext';
 
 /**
@@ -10,21 +10,26 @@ import { useAuth } from '../contexts/AuthContext';
 export function useProtectedRoute(requiredRole?: 'admin') {
   const { user, isLoading } = useAuth();
   const router = useRouter();
+  const pathname = usePathname();
 
   useEffect(() => {
     if (!isLoading) {
       // Redirect to login if not authenticated
       if (!user) {
-        router.replace('/(auth)/login');
+        if (pathname !== '/(auth)/login') {
+          router.replace('/(auth)/login');
+        }
         return;
       }
 
       // Redirect non-admin users from admin routes
       if (requiredRole === 'admin' && user.role !== 'admin') {
-        router.replace('/(tabs)/');
+        if (pathname !== '/(tabs)/') {
+          router.replace('/(tabs)/');
+        }
       }
     }
-  }, [user, isLoading, requiredRole, router]);
+  }, [user, isLoading, requiredRole, router, pathname]);
 
   return { user, isLoading };
 }

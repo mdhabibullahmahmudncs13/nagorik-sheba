@@ -55,6 +55,7 @@ export function Button({
       style={buttonStyle}
       onPress={onPress}
       disabled={isDisabled}
+      activeOpacity={0.88}
       accessible={true}
       accessibilityRole="button"
       accessibilityLabel={title}
@@ -74,7 +75,7 @@ export function Button({
 
 const styles = StyleSheet.create({
   base: {
-    borderRadius: BorderRadius.md,
+    borderRadius: BorderRadius.full,
     alignItems: 'center',
     justifyContent: 'center',
     flexDirection: 'row',
@@ -82,6 +83,11 @@ const styles = StyleSheet.create({
   // Variants
   primaryButton: {
     backgroundColor: Colors.primary,
+    shadowColor: Colors.primary,
+    shadowOffset: { width: 0, height: 10 },
+    shadowOpacity: 0.18,
+    shadowRadius: 14,
+    elevation: 4,
   },
   secondaryButton: {
     backgroundColor: Colors.accent,

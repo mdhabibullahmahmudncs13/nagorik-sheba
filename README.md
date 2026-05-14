@@ -1,6 +1,6 @@
 # Nagorik Sheba (নাগরিক সেবা)
 
-A React Native mobile application for Union Parishad digital services in Bangladesh. Built with Expo SDK 54, TypeScript, and Appwrite backend.
+A React Native mobile application for Union Parishad digital services in Bangladesh. Built with Expo SDK 54, TypeScript, and a local-first backend layer.
 
 ## Features
 
@@ -22,10 +22,10 @@ A React Native mobile application for Union Parishad digital services in Banglad
 - **Framework**: React Native + Expo SDK 54
 - **Language**: TypeScript (strict mode)
 - **Navigation**: Expo Router (file-based)
-- **Backend**: Appwrite (cloud or self-hosted)
+- **Backend**: Local persistent store (AsyncStorage-based)
 - **Forms**: react-hook-form + Zod validation
 - **State**: React Context (AuthContext, AppContext)
-- **Storage**: Appwrite Storage (documents, photos, videos)
+- **Storage**: Local file metadata store (documents, photos, videos)
 - **Testing**: Jest + fast-check (property-based testing)
 
 ## Getting Started
@@ -34,7 +34,6 @@ A React Native mobile application for Union Parishad digital services in Banglad
 
 - Node.js 18+
 - Expo CLI (`npm install -g expo-cli`)
-- Appwrite account (cloud.appwrite.io or self-hosted)
 
 ### Installation
 
@@ -50,7 +49,7 @@ npm install
 cp .env.example .env
 ```
 
-Edit `.env` with your Appwrite credentials. See `APPWRITE_SETUP.md` for detailed backend setup instructions.
+No backend credentials are required. The app runs locally out of the box.
 
 ### Running the App
 
@@ -83,7 +82,7 @@ nagorik-sheba/
 ├── contexts/               # AuthContext, AppContext
 ├── hooks/                  # useAsync, useNetworkStatus, usePagination, useFadeIn
 ├── lib/                    # Core utilities
-│   ├── appwrite.ts         # Appwrite client config
+│   ├── appwrite.ts         # Local backend compatibility shim
 │   ├── auth.ts             # Authentication functions
 │   ├── database.ts         # Database operations
 │   ├── storage.ts          # File upload/download
@@ -97,15 +96,11 @@ nagorik-sheba/
 
 ## Backend Setup
 
-See `APPWRITE_SETUP.md` for complete instructions on setting up:
-- Appwrite project and database
-- 8 collections with attributes and indexes
-- 3 storage buckets
-- Collection permissions
+See `APPWRITE_SETUP.md` for the local backend overview and migration notes.
 
 ## Default Credentials (Development)
 
-After running the seed script or setting up manually:
+Local mode ships with seeded credentials:
 
 - **Admin**: admin@nagoriksheba.gov.bd / Admin@123456
 - **Citizen**: citizen@example.com / Citizen@123456

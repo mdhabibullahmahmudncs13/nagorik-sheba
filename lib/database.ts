@@ -1,5 +1,5 @@
-import { ID, Query as AppwriteQuery } from 'react-native-appwrite';
 import {
+  ID,
   databases,
   DATABASE_ID,
   APPLICATIONS_COLLECTION_ID,
@@ -26,11 +26,6 @@ import type {
   Heir,
   Doctor,
 } from './types';
-
-// Helper to safely cast Appwrite documents to our types
-function cast<T>(value: unknown): T {
-  return value as T;
-}
 
 // ============================================================================
 // Application Management Functions

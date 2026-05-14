@@ -16,7 +16,7 @@ import { Badge } from '../../components/Badge';
 import { LoadingSpinner } from '../../components/LoadingSpinner';
 import { ErrorMessage } from '../../components/ErrorMessage';
 import { useProtectedRoute } from '../../hooks/useProtectedRoute';
-import { Colors } from '../../constants/colors';
+import { Colors, withOpacity } from '../../constants/colors';
 import { FontSize, FontWeight } from '../../constants/typography';
 import { Spacing } from '../../constants/spacing';
 
@@ -164,15 +164,15 @@ export default function AdminDashboardScreen() {
         <Text style={styles.sectionTitle}>Quick Actions</Text>
         <View style={styles.actionGrid}>
           <TouchableOpacity
-            style={[styles.actionButton, { backgroundColor: Colors.primary + '10' }]}
-            onPress={() => router.push('/admin/create-notice' as any)}
+            style={[styles.actionButton, { backgroundColor: withOpacity(Colors.primary, 0.06) }]}
+            onPress={() => router.push('/(admin-tabs)/notices' as any)}
           >
             <Text style={styles.actionIcon}>📢</Text>
             <Text style={styles.actionText}>Create Notice</Text>
           </TouchableOpacity>
 
           <TouchableOpacity
-            style={[styles.actionButton, { backgroundColor: Colors.warning + '10' }]}
+            style={[styles.actionButton, { backgroundColor: withOpacity(Colors.warning, 0.06) }]}
             onPress={() => router.push('/(admin-tabs)/applications' as any)}
           >
             <Text style={styles.actionIcon}>📋</Text>
@@ -180,7 +180,7 @@ export default function AdminDashboardScreen() {
           </TouchableOpacity>
 
           <TouchableOpacity
-            style={[styles.actionButton, { backgroundColor: Colors.info + '10' }]}
+            style={[styles.actionButton, { backgroundColor: withOpacity(Colors.info, 0.06) }]}
             onPress={() => router.push('/(admin-tabs)/users' as any)}
           >
             <Text style={styles.actionIcon}>👥</Text>
@@ -188,7 +188,7 @@ export default function AdminDashboardScreen() {
           </TouchableOpacity>
 
           <TouchableOpacity
-            style={[styles.actionButton, { backgroundColor: Colors.success + '10' }]}
+            style={[styles.actionButton, { backgroundColor: withOpacity(Colors.success, 0.06) }]}
             onPress={() => router.push('/(admin-tabs)/notices' as any)}
           >
             <Text style={styles.actionIcon}>📝</Text>
@@ -269,7 +269,7 @@ const styles = StyleSheet.create({
   },
   headerSubtitle: {
     fontSize: FontSize.sm,
-    color: Colors.white + 'CC',
+    color: withOpacity(Colors.white, 0.8),
   },
   statsGrid: {
     padding: Spacing.md,

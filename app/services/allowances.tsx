@@ -21,7 +21,7 @@ import { Card } from '../../components/Card';
 import { Badge } from '../../components/Badge';
 import { FileUploader } from '../../components/FileUploader';
 import { LoadingSpinner } from '../../components/LoadingSpinner';
-import { Colors } from '../../constants/colors';
+import { Colors, withOpacity } from '../../constants/colors';
 import { FontSize, FontWeight } from '../../constants/typography';
 import { Spacing } from '../../constants/spacing';
 import * as DocumentPicker from 'expo-document-picker';
@@ -333,7 +333,7 @@ const styles = StyleSheet.create({
   },
   headerSubtitle: {
     fontSize: FontSize.md,
-    color: Colors.white + 'CC',
+    color: withOpacity(Colors.white, 0.8),
   },
   categoryContainer: {
     flexDirection: 'row',

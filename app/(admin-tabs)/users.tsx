@@ -16,7 +16,7 @@ import { Badge } from '../../components/Badge';
 import { Button } from '../../components/Button';
 import { LoadingSpinner } from '../../components/LoadingSpinner';
 import { useProtectedRoute } from '../../hooks/useProtectedRoute';
-import { Colors } from '../../constants/colors';
+import { Colors, withOpacity } from '../../constants/colors';
 import { FontSize, FontWeight } from '../../constants/typography';
 import { Spacing } from '../../constants/spacing';
 
@@ -196,7 +196,7 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.primary,
   },
   headerTitle: { fontSize: FontSize.xxl, fontWeight: FontWeight.bold, color: Colors.white },
-  headerCount: { fontSize: FontSize.md, color: Colors.white + 'CC' },
+  headerCount: { fontSize: FontSize.md, color: withOpacity(Colors.white, 0.8) },
   searchContainer: { padding: Spacing.md, backgroundColor: Colors.white, borderBottomWidth: 1, borderBottomColor: Colors.border },
   listContent: { padding: Spacing.md },
   userCard: { marginBottom: Spacing.md },

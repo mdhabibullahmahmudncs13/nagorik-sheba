@@ -1,7 +1,7 @@
 import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 import { Card } from './Card';
-import { Colors } from '../constants/colors';
+import { Colors, withOpacity } from '../constants/colors';
 import { FontSize, FontWeight } from '../constants/typography';
 import { Spacing } from '../constants/spacing';
 
@@ -15,7 +15,7 @@ interface StatCardProps {
 export function StatCard({ title, value, icon, color = Colors.primary }: StatCardProps) {
   return (
     <Card elevated style={styles.container}>
-      <View style={[styles.iconContainer, { backgroundColor: color + '20' }]}>
+      <View style={[styles.iconContainer, { backgroundColor: withOpacity(color, 0.12) }]}>
         <Text style={styles.icon}>{icon}</Text>
       </View>
       <View style={styles.contentContainer}>

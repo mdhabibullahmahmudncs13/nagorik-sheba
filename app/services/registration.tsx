@@ -16,7 +16,7 @@ import { Button } from '../../components/Button';
 import { Input } from '../../components/Input';
 import { Card } from '../../components/Card';
 import { FileUploader } from '../../components/FileUploader';
-import { Colors } from '../../constants/colors';
+import { Colors, withOpacity } from '../../constants/colors';
 import { FontSize, FontWeight } from '../../constants/typography';
 import { Spacing } from '../../constants/spacing';
 
@@ -169,6 +169,8 @@ export default function RegistrationScreen() {
 
     if (activeTab === 'birth') {
       isValid = validateBirthForm();
+      if (!isValid || !selectedFile) return;
+
       applicationType = 'birth_registration';
       applicationData = {
         child_name: childName,
@@ -178,10 +180,12 @@ export default function RegistrationScreen() {
         father_nid: fatherNid,
         mother_name: motherName,
         mother_nid: motherNid,
-        document_id: selectedFile!.name,
+        document_id: selectedFile.name,
       };
     } else if (activeTab === 'death') {
       isValid = validateDeathForm();
+      if (!isValid || !selectedFile) return;
+
       applicationType = 'death_registration';
       applicationData = {
         deceased_name: deceasedName,
@@ -189,21 +193,21 @@ export default function RegistrationScreen() {
         date_of_death: dateOfDeath,
         place_of_death: placeOfDeath,
         cause_of_death: causeOfDeath,
-        document_id: selectedFile!.name,
+        document_id: selectedFile.name,
       };
     } else {
       isValid = validateCorrectionForm();
+      if (!isValid || !selectedFile) return;
+
       applicationType = 'correction_application';
       applicationData = {
         registration_number: registrationNumber,
         correction_type: correctionType,
         current_information: currentInfo,
         corrected_information: correctedInfo,
-        document_id: selectedFile!.name,
+        document_id: selectedFile.name,
       };
     }
-
-    if (!isValid) return;
 
     try {
       setIsSubmitting(true);
@@ -465,7 +469,7 @@ const styles = StyleSheet.create({
   },
   headerSubtitle: {
     fontSize: FontSize.md,
-    color: Colors.white + 'CC',
+    color: withOpacity(Colors.white, 0.8),
   },
   tabContainer: {
     flexDirection: 'row',

@@ -15,7 +15,7 @@ import { Button } from '../../components/Button';
 import { Input } from '../../components/Input';
 import { Card } from '../../components/Card';
 import { LoadingSpinner } from '../../components/LoadingSpinner';
-import { Colors } from '../../constants/colors';
+import { Colors, withOpacity } from '../../constants/colors';
 import { FontSize, FontWeight } from '../../constants/typography';
 import { Spacing } from '../../constants/spacing';
 
@@ -280,7 +280,7 @@ const styles = StyleSheet.create({
   },
   headerSubtitle: {
     fontSize: FontSize.md,
-    color: Colors.white + 'CC',
+    color: withOpacity(Colors.white, 0.8),
   },
   searchCard: {
     marginBottom: Spacing.md,
@@ -460,7 +460,7 @@ const styles = StyleSheet.create({
     lineHeight: 22,
   },
   infoCard: {
-    backgroundColor: Colors.info + '10',
+    backgroundColor: withOpacity(Colors.info, 0.06),
     borderLeftWidth: 4,
     borderLeftColor: Colors.info,
   },

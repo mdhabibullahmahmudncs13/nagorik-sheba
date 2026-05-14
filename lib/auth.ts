@@ -1,5 +1,4 @@
-import { AppwriteException } from 'react-native-appwrite';
-import { account, databases, DATABASE_ID, USERS_COLLECTION_ID, Query } from './appwrite';
+import { AppwriteException, account, databases, DATABASE_ID, USERS_COLLECTION_ID, Query } from './appwrite';
 import { setItem, getItem, deleteItem } from './secureStorage';
 import { User, RegisterData } from './types';
 
@@ -23,7 +22,7 @@ async function getUserDocument(userId: string) {
 export async function registerUser(data: RegisterData): Promise<{ user: User; session: string }> {
   const email = data.email && data.email.trim() !== '' ? data.email : `${data.phone}@nagoriksheba.app`;
 
-  // Create Appwrite account
+  // Create local auth account
   const appwriteAccount = await account.create('unique()', email, data.password, data.name);
 
   // Create email session
@@ -69,7 +68,8 @@ export async function loginUser(email: string, password: string): Promise<{ user
     // No active session, that's fine
   }
 
-  const session = await account.createEmailPasswordSession(email, password);
+  const loginEmail = email.includes('@') ? email : `${email}@nagoriksheba.app`;
+  const session = await account.createEmailPasswordSession(loginEmail, password);
 
   const appwriteAccount = await account.get();
 
@@ -140,6 +140,15 @@ export function getErrorMessage(error: unknown): string {
         return error.message || 'An unexpected error occurred.';
     }
   }
+
+  if (typeof error === 'object' && error !== null && 'code' in error) {
+    const code = Number((error as { code?: unknown }).code);
+    if (code === 401) return 'Invalid email or password. Please try again.';
+    if (code === 409) return 'An account with this email already exists.';
+    if (code === 429) return 'Too many requests. Please wait a moment and try again.';
+    if (code === 500) return 'Server error. Please try again later.';
+  }
+
   if (error instanceof Error) {
     return error.message;
   }

@@ -1,6 +1,6 @@
-import { ID, ImageGravity } from 'react-native-appwrite';
 import * as ImageManipulator from 'expo-image-manipulator';
 import {
+  ID,
   storage,
   DOCUMENTS_BUCKET_ID,
   PHOTOS_BUCKET_ID,
@@ -18,7 +18,7 @@ export async function uploadDocument(
   file: { uri: string; name: string; type: string; size?: number }
 ): Promise<string> {
   try {
-    // Create a file object compatible with Appwrite
+    // Create a normalized file object for the local storage adapter
     const fileToUpload = {
       name: file.name,
       type: file.type,
@@ -112,7 +112,7 @@ export function getFilePreview(
       fileId,
       width,
       height,
-      'center' as ImageGravity,
+      'center',
       100
     );
     return result.toString();

@@ -21,7 +21,7 @@ import { Input } from '../../components/Input';
 import { Card } from '../../components/Card';
 import { Badge } from '../../components/Badge';
 import { LoadingSpinner } from '../../components/LoadingSpinner';
-import { Colors } from '../../constants/colors';
+import { Colors, withOpacity } from '../../constants/colors';
 import { FontSize, FontWeight } from '../../constants/typography';
 import { Spacing } from '../../constants/spacing';
 
@@ -395,7 +395,7 @@ const styles = StyleSheet.create({
   },
   headerSubtitle: {
     fontSize: FontSize.md,
-    color: Colors.white + 'CC',
+    color: withOpacity(Colors.white, 0.8),
   },
   tabContainer: {
     flexDirection: 'row',
@@ -467,7 +467,7 @@ const styles = StyleSheet.create({
   },
   doctorItemSelected: {
     borderColor: Colors.primary,
-    backgroundColor: Colors.primary + '10',
+    backgroundColor: withOpacity(Colors.primary, 0.06),
   },
   doctorInfo: {
     flex: 1,

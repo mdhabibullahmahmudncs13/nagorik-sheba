@@ -69,9 +69,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     async function restoreSession() {
       dispatch({ type: 'SET_LOADING', payload: true });
       try {
-        // Always try to get current user — on web Appwrite manages its own
-        // session in localStorage, so account.get() works after page reload
-        // even without our stored token.
+        // Always try to restore user state from the active local session.
         const user = await getCurrentUser();
         if (user) {
           const token = await getItem(SESSION_TOKEN_KEY);

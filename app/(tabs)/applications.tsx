@@ -23,6 +23,15 @@ export default function ApplicationsScreen() {
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [refreshing, setRefreshing] = useState(false);
+  const handleApplicationPress = useCallback((applicationId: string) => {
+    router.push(`/application-detail/${applicationId}` as any);
+  }, [router]);
+  const renderApplicationItem = useCallback(({ item }: { item: Application }) => (
+    <ApplicationCard
+      application={item}
+      onPress={() => handleApplicationPress(item.$id)}
+    />
+  ), [handleApplicationPress]);
 
   const tabs: FilterTab[] = ['All', 'Pending', 'Approved', 'Rejected', 'Ready_to_Collect'];
 
@@ -66,10 +75,6 @@ export default function ApplicationsScreen() {
   const handleTabPress = (tab: FilterTab) => {
     setSelectedTab(tab);
   };
-
-  const handleApplicationPress = useCallback((applicationId: string) => {
-    router.push(`/application-detail/${applicationId}` as any);
-  }, [router]);
 
   if (isLoading) {
     return <LoadingSpinner message="Loading applications..." />;
@@ -123,12 +128,7 @@ export default function ApplicationsScreen() {
         refreshControl={
           <RefreshControl refreshing={refreshing} onRefresh={handleRefresh} />
         }
-        renderItem={useCallback(({ item }: { item: Application }) => (
-          <ApplicationCard
-            application={item}
-            onPress={() => handleApplicationPress(item.$id)}
-          />
-        ), [handleApplicationPress])}
+        renderItem={renderApplicationItem}
         ListEmptyComponent={
           <View style={styles.emptyContainer}>
             <Text style={styles.emptyText}>No applications found</Text>

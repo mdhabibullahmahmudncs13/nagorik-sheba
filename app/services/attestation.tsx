@@ -9,7 +9,7 @@ import { Input } from '../../components/Input';
 import { Card } from '../../components/Card';
 import { FileUploader } from '../../components/FileUploader';
 import { ScreenContainer } from '../../components/ScreenContainer';
-import { Colors } from '../../constants/colors';
+import { Colors, withOpacity } from '../../constants/colors';
 import { FontSize, FontWeight } from '../../constants/typography';
 import { Spacing } from '../../constants/spacing';
 
@@ -299,7 +299,7 @@ const styles = StyleSheet.create({
   successContainer: {
     marginTop: Spacing.md,
     padding: Spacing.sm,
-    backgroundColor: Colors.success + '10',
+    backgroundColor: withOpacity(Colors.success, 0.06),
     borderRadius: 8,
   },
   successText: {
@@ -308,7 +308,7 @@ const styles = StyleSheet.create({
     fontWeight: FontWeight.medium,
   },
   infoCard: {
-    backgroundColor: Colors.info + '10',
+    backgroundColor: withOpacity(Colors.info, 0.06),
     borderLeftWidth: 4,
     borderLeftColor: Colors.info,
   },

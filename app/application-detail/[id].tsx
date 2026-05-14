@@ -8,7 +8,7 @@ import { Badge } from '../../components/Badge';
 import { Button } from '../../components/Button';
 import { LoadingSpinner } from '../../components/LoadingSpinner';
 import { ErrorMessage } from '../../components/ErrorMessage';
-import { Colors } from '../../constants/colors';
+import { Colors, withOpacity } from '../../constants/colors';
 import { FontSize, FontWeight } from '../../constants/typography';
 import { Spacing } from '../../constants/spacing';
 
@@ -151,7 +151,7 @@ const styles = StyleSheet.create({
   submittedDate: { fontSize: FontSize.sm, color: Colors.textSecondary },
   card: { marginBottom: Spacing.md },
   sectionTitle: { fontSize: FontSize.lg, fontWeight: FontWeight.bold, color: Colors.text, marginBottom: Spacing.md },
-  adminCard: { backgroundColor: Colors.info + '08', borderLeftWidth: 4, borderLeftColor: Colors.info },
+  adminCard: { backgroundColor: withOpacity(Colors.info, 0.03), borderLeftWidth: 4, borderLeftColor: Colors.info },
   commentBox: { marginTop: Spacing.sm, padding: Spacing.md, backgroundColor: Colors.backgroundSecondary, borderRadius: 8 },
   commentLabel: { fontSize: FontSize.sm, fontWeight: FontWeight.bold, color: Colors.textSecondary, marginBottom: Spacing.xs },
   commentText: { fontSize: FontSize.md, color: Colors.text, lineHeight: 20 },

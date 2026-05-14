@@ -14,6 +14,7 @@ import React from 'react';
 const mockReplace = jest.fn();
 jest.mock('expo-router', () => ({
   useRouter: jest.fn(() => ({ replace: mockReplace })),
+  usePathname: jest.fn(() => '/'),
 }));
 
 // Mock AuthContext

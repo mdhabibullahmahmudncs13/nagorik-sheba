@@ -22,7 +22,7 @@ import { Card } from '../../components/Card';
 import { Badge } from '../../components/Badge';
 import { LoadingSpinner } from '../../components/LoadingSpinner';
 import { ScreenContainer } from '../../components/ScreenContainer';
-import { Colors } from '../../constants/colors';
+import { Colors, withOpacity } from '../../constants/colors';
 import { FontSize, FontWeight } from '../../constants/typography';
 import { Spacing } from '../../constants/spacing';
 
@@ -224,7 +224,7 @@ export default function ProblemReportScreen() {
     <Card elevated style={styles.reportCard}>
       <View style={styles.reportHeader}>
         <Badge label={item.status} variant={getStatusVariant(item.status)} size="small" />
-        <View style={[styles.priorityBadge, { backgroundColor: getPriorityColor(item.priority) + '20' }]}>
+        <View style={[styles.priorityBadge, { backgroundColor: withOpacity(getPriorityColor(item.priority), 0.12) }]}> 
           <Text style={[styles.priorityText, { color: getPriorityColor(item.priority) }]}>
             {item.priority}
           </Text>
@@ -531,7 +531,7 @@ const styles = StyleSheet.create({
   adminNotesContainer: {
     marginTop: Spacing.sm,
     padding: Spacing.sm,
-    backgroundColor: Colors.info + '10',
+    backgroundColor: withOpacity(Colors.info, 0.06),
     borderRadius: 8,
   },
   adminNotesLabel: {

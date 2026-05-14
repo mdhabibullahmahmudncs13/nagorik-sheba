@@ -18,7 +18,7 @@ import { Card } from '../../components/Card';
 import { Badge } from '../../components/Badge';
 import { FileUploader } from '../../components/FileUploader';
 import { LoadingSpinner } from '../../components/LoadingSpinner';
-import { Colors } from '../../constants/colors';
+import { Colors, withOpacity } from '../../constants/colors';
 import { FontSize, FontWeight } from '../../constants/typography';
 import { Spacing } from '../../constants/spacing';
 import * as DocumentPicker from 'expo-document-picker';
@@ -292,7 +292,7 @@ export default function LegalAidScreen() {
                 <View
                   style={[
                     styles.urgencyBadge,
-                    { backgroundColor: getUrgencyColor(request.data.urgency_level || 'Medium') + '20' },
+                    { backgroundColor: withOpacity(getUrgencyColor(request.data.urgency_level || 'Medium'), 0.12) },
                   ]}
                 >
                   <Text
@@ -406,7 +406,7 @@ const styles = StyleSheet.create({
   },
   headerSubtitle: {
     fontSize: FontSize.md,
-    color: Colors.white + 'CC',
+    color: withOpacity(Colors.white, 0.8),
   },
   tabContainer: {
     flexDirection: 'row',
@@ -544,7 +544,7 @@ const styles = StyleSheet.create({
     color: Colors.text,
   },
   infoCard: {
-    backgroundColor: Colors.info + '10',
+    backgroundColor: withOpacity(Colors.info, 0.06),
     borderLeftWidth: 4,
     borderLeftColor: Colors.info,
     marginBottom: Spacing.lg,
